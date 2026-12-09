@@ -101,8 +101,8 @@ PRIVACY_ALT = "Privacy in Dark: red ban chips No ads, No tracking, No analytics,
 page("index.html", "Home", "The user guide for Breath Switch, nostril breathing for calm, focus and sleep on Android phones, tablets and TVs.", f"""
     <p class="lbl">User guide</p>
     <h1>Breath Switch</h1>
-    <p class="lede">Breath Switch has breathing exercises through one nostril or both in turn. Close one side and breathe through the other side. Use the <span class="left">left</span> for calm. Use the <span class="right">right</span> for focus. Use both in turn to find the middle. Use a slow wind down for sleep.</p>
-    <p class="lede">You pay once. There are no ads and no account. The app works fully offline. It runs on phones, tablets, Android TV and Google TV.</p>
+    <p class="lede">Breath Switch has breathing exercises for one nostril, or for both in turn. Close one side. Breathe through the other side. Use the <span class="left">left</span> for calm. Use the <span class="right">right</span> for focus.</p>
+    <p class="lede">Use both in turn to find the middle. Use a slow wind down for sleep. You pay once. There are no ads and no account. The app works fully offline. It runs on phones, tablets, Android TV and Google TV.</p>
     <div class="keys">
       <a class="key filled" href="guide.html">Read the guide</a>
       <a class="key tonal" href="report.html">Report a bug or ask for a feature</a>
@@ -129,7 +129,7 @@ page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, 
         <p>The first time, three short steps show you how.</p>
         <ol>
           <li>Sit up and lift your right hand. If that hand is busy, use the other hand.</li>
-          <li>Press one side of your nose shut with your thumb. Press softly, only enough to close it.</li>
+          <li>Press one side of your nose shut with your thumb. Press softly. Press only enough to close it.</li>
           <li>Breathe slowly through the open side. Do not force the air.</li>
         </ol>
         <p>The picture is like a mirror. It faces you, so its left is your left and its right is your right. <span class="left">Teal is always left</span> and <span class="right">amber is always right</span>, in every look. To see the steps again, open More (the three dots at the top). Then pick How to close one side.</p>
@@ -161,10 +161,10 @@ page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, 
         <p>The planet of light shows what to do. The open half lights up. Air spirals into it as you breathe in. Air spirals out of it as you breathe out. The closed half goes dark.</p>
         <p>Next to the planet, LEFT and RIGHT each have a chip: BREATHE, HOLD, OPEN or CLOSED. The words always say the action, for example Close the right. Breathe in through the left. The count ring shows the seconds.</p>
         <dl class="rows plate">
-          <div><dt>Pause and play</dt><dd>The big round key in the middle. When you pause the session, the planet keeps turning softly. The count waits where you stopped.</dd></div>
-          <div><dt>Back a breath</dt><dd>The key on the left.</dd></div>
-          <div><dt>Finish now</dt><dd>The tick on the right.</dd></div>
-          <div><dt>The chips</dt><dd>Under the name of the session: Music, Voice, Vibrate and Bubble. Each is one tap away, also in the middle of a session. Bubble replaces the planet with a simple bubble. The bubble grows and shrinks with your breath.</dd></div>
+          <div><dt>Pause and play</dt><dd>This is the big round key in the middle. When you pause the session, the planet keeps turning softly. The count waits where you stopped.</dd></div>
+          <div><dt>Back a breath</dt><dd>This key is on the left.</dd></div>
+          <div><dt>Finish now</dt><dd>This tick is on the right.</dd></div>
+          <div><dt>The chips</dt><dd>The chips are under the name of the session: Music, Voice, Vibrate and Bubble. Each is one tap away, also during a session. Bubble replaces the planet with a simple bubble. The bubble grows and shrinks with your breath.</dd></div>
         </dl>
         <p style="margin-top:16px">The screen stays on while a session runs. At the end, rest your hand. Then breathe through both sides.</p>
       </div>
@@ -174,7 +174,7 @@ page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, 
     <div class="with-shot">
       <div class="doc">
         <h2>Sessions</h2>
-        <p>There are eight guided sessions, grouped by mood, from 2 to 15 minutes. At the written pace, each session runs at 5 to 6 breaths a minute. Research on breathing uses this slow rate. The pauses are short. Only one session uses them. You never hold the breath after the breath out.</p>
+        <p>There are eight guided sessions, grouped by mood, from 2 to 15 minutes. At the written pace, each session runs at 5 to 6 breaths a minute. Research on breathing uses this slow rate. The pauses are short. Only one session uses them. You do not hold the breath after the breath out.</p>
         <dl class="rows plate">
           <div><dt>Calm</dt><dd>Left Side Calm and Moon Breath.</dd></div>
           <div><dt>Focus</dt><dd>Right Side Wake Up, Sun Breath and Focus Reset.</dd></div>
@@ -219,14 +219,14 @@ page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, 
         <p><strong>New in 1.16:</strong> Settings is tidier. About and the widget have pages of their own. Privacy, Help and About are at the end.</p>
         <dl class="rows plate">
           <div><dt>Look</dt><dd>Follow the phone (Light by day, Dark at night), Light, Dark, or Black. Black is true black for OLED. Also Just a bubble to follow, with no planet.</dd></div>
-          <div><dt>Sound, voice and touch</dt><dd>Calm music under the session, soft tones as the breath turns, and the voice guide. The voice is her voice (warm and a little playful) or his voice (deep and steady). A light tap on each change. A hum that rises and falls with your breath. If the music is off, you can pick a Tanpura drone, Ocean waves, Night crickets or Silence.</dd></div>
+          <div><dt>Sound, voice and touch</dt><dd>This page has calm music under the session, soft tones as the breath turns, and the voice guide. The voice is her voice (warm and a little playful) or his voice (deep and steady). A light tap shows each change. A hum rises and falls with your breath. If the music is off, you can pick a Tanpura drone, Ocean waves, Night crickets or Silence.</dd></div>
           <div><dt>Breath pace</dt><dd>A little quicker, As written, Slower or Slowest.</dd></div>
           <div><dt>Daily reminder and Workday</dt><dd>Each is off until you turn it on. Each has its times and days.</dd></div>
           <div><dt>Language</dt><dd>Pick the language of the app from the list, or Follow the phone. New in 1.15.</dd></div>
-          <div><dt>Widget</dt><dd>Opens its own page. There you add the widget to your home screen.</dd></div>
-          <div><dt>Privacy</dt><dd>The promises as red ban chips, the three permissions and why, where the app keeps your practice, and the full privacy policy.</dd></div>
-          <div><dt>Help and feedback</dt><dd>This guide, the report page and the privacy policy.</dd></div>
-          <div><dt>About</dt><dd>Opens its own page, last in the list. It has the version, and the credits for the sounds, the music, the voice and the type. Your minutes, streak and settings stay on this phone.</dd></div>
+          <div><dt>Widget</dt><dd>It opens its own page. Add the widget to your home screen there.</dd></div>
+          <div><dt>Privacy</dt><dd>It shows the promises as red ban chips. It shows the three permissions and why. It shows where the app keeps your practice. It links to the full privacy policy.</dd></div>
+          <div><dt>Help and feedback</dt><dd>It links to this guide, the report page and the privacy policy.</dd></div>
+          <div><dt>About</dt><dd>It opens its own page, last in the list. The page shows the version and the credits for the sounds, the music, the voice and the type. Your minutes, streak and settings stay on this phone.</dd></div>
         </dl>
       </div>
       {shot("sound.jpg", SOUND_ALT, "Sound, voice and touch", "Music, a voice, a hum.")}
@@ -240,7 +240,7 @@ page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, 
         <div><dt>Calm in focus</dt><dd>Home opens on the tile of your last mood. At first this is Calm, so OK starts it. A blue ring shows where you are.</dd></div>
         <div><dt>A session on the remote</dt><dd>OK pauses and plays. Back ends the session. The play and pause keys of the remote also work.</dd></div>
         <div><dt>Open on your phone</dt><dd>A TV has no browser. Because of this, links (this guide, the report page, the privacy policy) open a QR code in a sheet from the right. Point the camera of your phone at the code to open the page there.</dd></div>
-        <div><dt>Not on a TV</dt><dd>Vibration, reminders, Workday, the widget and More. A TV starts on Dark. On a TV, Follow the phone reads Follow the TV.</dd></div>
+        <div><dt>Not on a TV</dt><dd>These are not on a TV: Vibration, reminders, Workday, the widget and More. A TV starts on Dark. On a TV, Follow the phone reads Follow the TV.</dd></div>
       </dl>
     </div>
     <ul class="tvshots">
@@ -256,18 +256,18 @@ page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, 
         <p>There are no ads, no tracking, no analytics, no crash reports, no account, no AI and no internet. Breath Switch does not ask for internet access, so Android does not let it reach the network.</p>
         <p>It asks for three permissions:</p>
         <ul>
-          <li>Notifications, only for the reminders that you turn on.</li>
-          <li>Run at startup, to set your reminders again after a restart.</li>
-          <li>Vibration, for the tap and the hum.</li>
+          <li>Notifications: the app uses them only for the reminders that you turn on.</li>
+          <li>Run at startup: the app uses it to set your reminders again after a restart.</li>
+          <li>Vibration: the app uses it for the tap and the hum.</li>
         </ul>
-        <p>Your choices, today's minutes and your streak stay in the own storage of the app on your phone. See the <a href="{SITE}/privacy">privacy policy</a>.</p>
+        <p>The app keeps your choices, today's minutes and your streak in its own storage on your phone. See the <a href="{SITE}/privacy">privacy policy</a>.</p>
 
         <h2>Accessibility</h2>
         <p>TalkBack says every part of the breath with its action, for example Close the right. Breathe in through the left. The voice guide stays quiet when TalkBack runs. Every choice is a real switch, check box or radio button.</p>
         <p>Touch targets are at least 48 dp. Words keep a 7 to 1 contrast. Text grows with your phone's font size. If Android's animations are off, the moving parts stay still.</p>
 
         <h2>Breathe safely</h2>
-        <p>Breathe gently. Do not force air through a blocked nose. If you feel dizzy or light headed, stop and breathe normally. If you have high blood pressure or a heart condition, or if you are pregnant, skip the right side sessions and the pauses.</p>
+        <p>Breathe gently. Do not force air through a blocked nose. If you feel dizzy or light headed, stop and breathe normally. If you have high blood pressure or a heart condition, skip the right side sessions and the pauses. Do the same if you are pregnant.</p>
         <p>Do not practise while you drive or in water. Breath Switch is a relaxation and wellbeing app. It is not a medical device. It does not diagnose, treat, cure, or prevent any medical condition.</p>
       </div>
       {shot("privacy.jpg", PRIVACY_ALT, "Privacy", "Every promise and permission.")}
@@ -280,13 +280,13 @@ page("faq.html", "Questions", "Answers to common questions about Breath Switch, 
     <h1>Questions and fixes</h1>
 
     <h2>My nose is blocked</h2>
-    <p>Do not force air through a blocked side. Breathe slowly through both sides. The slow pace is a large part of the purpose.</p>
+    <p>Do not force air through a blocked side. Breathe slowly through both sides. The slow pace is the main purpose.</p>
 
     <h2>Which side do I close?</h2>
     <p>The picture is a mirror. Its left is your left. <span class="left">Teal is always left</span> and <span class="right">amber is always right</span>. The words always say it, for example Close the right. Breathe in through the left.</p>
 
     <h2>I hear no sound</h2>
-    <p>Calm music, the soft tones and the voice guide each have their own switch in Settings, Sound, voice and touch. The Music and Voice chips switch them in the middle of a session. If the music is off, the sound under the session can be Silence. The voice guide stays quiet when TalkBack runs.</p>
+    <p>Calm music, the soft tones and the voice guide each have their own switch in Settings, Sound, voice and touch. The Music and Voice chips switch them during a session. If the music is off, the sound under the session can be Silence. The voice guide stays quiet when TalkBack runs.</p>
 
     <h2>It feels too fast</h2>
     <p>Pick Slower or Slowest in Settings, Breath pace. If you feel dizzy or short of breath, stop and breathe normally.</p>
@@ -309,7 +309,7 @@ page("faq.html", "Questions", "Answers to common questions about Breath Switch, 
     <p>No. It works anywhere, fully offline. It cannot connect at all.</p>
 
     <h2>Will my streak move to a new phone?</h2>
-    <p>Only through the own backup of Android, if you use it. Then Android can copy your settings to your own Google account. We never see that copy.</p>
+    <p>Only through the backup of Android, if you use it. Then Android can copy your settings to your own Google account. We do not see that copy.</p>
 
     <h2>Where are reminders on my TV?</h2>
     <p>They are not there, on purpose. Vibration, Workday and the widget are also not there. On a TV, OK pauses a session and Back ends it.</p>
@@ -329,7 +329,7 @@ page("report.html", "Report a bug", "How to report a Breath Switch bug or ask fo
     <p style="margin-top:16px">Did you find something broken, or do you have an idea? Tell us on GitHub. You only need a free GitHub account.</p>
     <div class="cards">
       <div class="card plate"><h2 class="h3">Bug report</h2><p>Something does not work, sounds wrong, or crashes.</p><a class="key filled" href="{REPO}/issues/new?template=bug_report.yml">Report a bug</a></div>
-      <div class="card plate"><h2 class="h3">Feature request</h2><p>A session, a sound or something that you want Breath Switch to do.</p><a class="key tonal" href="{REPO}/issues/new?template=feature_request.yml">Ask for a feature</a></div>
+      <div class="card plate"><h2 class="h3">Feature request</h2><p>Ask for a session, a sound or any other thing that you want Breath Switch to do.</p><a class="key tonal" href="{REPO}/issues/new?template=feature_request.yml">Ask for a feature</a></div>
     </div>
     </div>
     <div class="doc">
