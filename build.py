@@ -12,7 +12,7 @@ REPO = "https://github.com/Zanoshky/breath-switch-app"
 PLAY = "https://play.google.com/store/apps/details?id=com.zanoshky.breathswitch&amp;referrer=utm_source%3Dgithub-guide%26utm_medium%3Dreferral%26utm_campaign%3Dbreath-switch-2026-11"
 SITE = "https://breathswitch.zanoski.com"
 MAIL = "support@zanoski.com"
-NAV = [("index.html", "Home"), ("guide.html", "Guide"), ("faq.html", "Questions"), ("report.html", "Report a bug")]
+NAV = [("index.html", "Home"), ("guide.html", "Guide"), ("cookbook.html", "Cookbook"), ("runbook.html", "Runbook"), ("faq.html", "Questions"), ("report.html", "Report a bug")]
 
 CSS = "\n".join((D / f).read_text() for f in ("tokens.css", "style.css"))
 CSS = re.sub(r"/\*.*?\*/", "", CSS, flags=re.S)
@@ -42,7 +42,7 @@ def page(name, title, desc, body):
     nav = "".join(f'<a class="hide-s" href="{h}"{" aria-current=\"page\"" if h == name else ""}>{t}</a>' for h, t in NAV)
     foot = "".join(f'<a href="{h}"{" aria-current=\"page\"" if h == name else ""}>{t}</a>' for h, t in
                    [("index.html", "User guide"), ("research.html", "Research"), ("changelog.html", "What's new"),
-                    ("faq.html", "Questions"), ("report.html", "Report a bug"), ("privacy.html", "Privacy"), ("terms.html", "Terms")])
+                    ("cookbook.html", "Cookbook"), ("runbook.html", "Runbook"), ("faq.html", "Questions"), ("report.html", "Report a bug"), ("privacy.html", "Privacy"), ("terms.html", "Terms")])
     html = f"""<!doctype html>
 <html lang="en">
 <head>
@@ -105,6 +105,8 @@ page("index.html", "Home", "The user guide for Breath Switch, nostril breathing 
     <p class="lede">Use both in turn to find the middle. Use a slow wind down for sleep. You pay once. There are no ads and no account. The app works fully offline. It runs on phones, tablets, Android TV and Google TV.</p>
     <div class="keys">
       <a class="key filled" href="guide.html">Read the guide</a>
+      <a class="key tonal" href="cookbook.html">Cookbook</a>
+      <a class="key tonal" href="runbook.html">Runbook</a>
       <a class="key tonal" href="report.html">Report a bug or ask for a feature</a>
     </div>
     <ul class="shots">
@@ -122,6 +124,7 @@ page("index.html", "Home", "The user guide for Breath Switch, nostril breathing 
 page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, the planet of light, Science, Settings, the widget, reminders and Android TV.", f"""
     <p class="lbl">Guide</p>
     <h1>How Breath Switch works</h1>
+    <p class="lede">This guide is for Breath Switch 1.26. The <a href="cookbook.html">cookbook</a> has short recipes. The <a href="runbook.html">runbook</a> helps when something goes wrong.</p>
 
     <div class="with-shot">
       <div class="doc">
@@ -202,6 +205,9 @@ page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, 
         <h2>The widget</h2>
         <p>Start Calm or Focus from your home screen with one tap. Make the widget wider for Balance and Sleep. The widget starts the session of the Home tile at the Home length. Add it from Settings, Widget, or from More.</p>
 
+        <h2>Updates</h2>
+        <p>When Google Play has finished the download of a new version, a banner says <strong>Update ready</strong>. Tap <strong>Restart</strong> to use the new version.</p>
+
         <h2>Reminders</h2>
         <p>Every reminder is off until you turn it on. The daily reminder is one gentle note a day at your time. It sends no note on days when you already breathed with Breath Switch. </p>
         <p>Workday adds two calm check ins at easy moments in your work hours. It sends none right after a session. Workday also adds a call to deep focus at your time, only on the days you pick. On Android 13 and newer, Android asks for notifications when you turn on a reminder.</p>
@@ -213,20 +219,23 @@ page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, 
       <div class="doc">
         <h2>Settings</h2>
         <p>Settings is the last item in the bar. It has cards of rows. Each row shows what you set now. A row opens its own small page. Choices open in a drawer, so pages are short. Back takes you to the hub. Privacy, Help and feedback and About are at the end.</p>
+        <p><strong>New in 1.26:</strong> Icons and marks stay readable in dark mode on every phone, also when the phone forces dark mode on apps.</p>
         <p><strong>New in 1.25:</strong> More apps is one row in Settings. It opens the list of our apps on its own page. Hints, next step marks and live dots pulse a few times, then rest. Ambient looks draw at 30 frames a second. The app uses less battery and stays smooth.</p>
         <p><strong>New in 1.24:</strong> Chosen options show a blue border, not a tick. Choices in Settings open in a drawer, so pages are shorter. Results show on the page, with no pop up messages. More apps lists all our apps.</p>
         <p><strong>New in 1.21:</strong> Science charts keep their height. Language names fit and do not break.</p>
         <p><strong>New in 1.18:</strong> Text sizes are simpler and easy to read.</p>
         <p><strong>New in 1.17:</strong> Titles at the top of every page are smaller and easy to read.</p>
         <p><strong>New in 1.16:</strong> Settings is tidier. About and the widget have pages of their own. Privacy, Help and About are at the end.</p>
+        <p>The hub has these groups. <strong>Look</strong> has Look and Language. <strong>Sessions</strong> has Sound, voice and touch and Breath pace. <strong>Reminders</strong> has Daily reminder and Workday. <strong>Home screen</strong> has Widget. Then come <strong>Privacy</strong>, <strong>Help</strong> (Help and feedback and More apps) and <strong>About</strong>. A TV does not show Reminders, Home screen or More apps.</p>
         <dl class="rows plate">
           <div><dt>Look</dt><dd>Follow the phone (Light by day, Dark at night), Light, Dark, or Black. Black is true black for OLED. Also Just a bubble to follow, with no planet.</dd></div>
           <div><dt>Sound, voice and touch</dt><dd>This page has calm music under the session, soft tones as the breath turns, and the voice guide. The voice is her voice (warm and a little playful) or his voice (deep and steady). A light tap shows each change. A hum rises and falls with your breath. If the music is off, you can pick a Tanpura drone, Ocean waves, Night crickets or Silence.</dd></div>
           <div><dt>Breath pace</dt><dd>A little quicker, As written, Slower or Slowest.</dd></div>
           <div><dt>Daily reminder and Workday</dt><dd>Each is off until you turn it on. Each has its times and days.</dd></div>
-          <div><dt>Language</dt><dd>Pick the language of the app from the list, or Follow the phone. New in 1.15.</dd></div>
+          <div><dt>Language</dt><dd>It opens its own page. Pick the language of the app from the list, or tap Follow the phone. The app has 23 language entries. If the phone uses a language that the app does not have, the page says so and shows another language. On Android 13 and newer, the same choice is in the phone's Settings, Apps, Breath Switch, Language. New in 1.15.</dd></div>
           <div><dt>Widget</dt><dd>It opens its own page. Add the widget to your home screen there.</dd></div>
           <div><dt>Privacy</dt><dd>It shows the promises as red ban chips. It shows the three permissions and why. It shows where the app keeps your practice. It links to the full privacy policy.</dd></div>
+          <div><dt>More apps</dt><dd>It lists the other apps by Zanoshky. It opens on its own page, in the Help group. It is not on a TV.</dd></div>
           <div><dt>Help and feedback</dt><dd>It links to this guide, the report page and the privacy policy.</dd></div>
           <div><dt>About</dt><dd>It opens its own page, last in the list. The page shows the version and the credits for the sounds, the music, the voice and the type. Your minutes, streak and settings stay on this phone.</dd></div>
         </dl>
@@ -321,6 +330,232 @@ page("faq.html", "Questions", "Answers to common questions about Breath Switch, 
 
     <h2>Is it a medical app?</h2>
     <p>No. Breath Switch is a relaxation and wellbeing app. It is not a medical device. It does not diagnose, treat, cure, or prevent any medical condition. It is not a treatment for anxiety disorders, sleep problems or high blood pressure. If you have a health condition, talk to your doctor before you start a breathing practice.</p>
+    </div>
+""")
+
+page("cookbook.html", "Cookbook", "Short recipes for Breath Switch 1.26: start a session, pick a voice, set a reminder, add the widget, change the look and the language. A few taps each.", f"""
+    <div class="doc">
+    <p class="lbl">Cookbook</p>
+    <h1>Cookbook</h1>
+    <p class="lede">Each recipe takes a few taps. The names of the keys are the names in the English app. This page is for Breath Switch 1.26.</p>
+    <h2>Start a session</h2>
+    <ol>
+      <li>Open <b>Home</b>.</li>
+      <li>Pick a length: <b>2 min</b>, <b>5 min</b> or <b>10 min</b>.</li>
+      <li>Tap a tile: <b>Calm</b>, <b>Focus</b>, <b>Balance</b> or <b>Sleep</b>.</li>
+      <li>Follow the words on the screen. They say which side to close.</li>
+    </ol>
+    <h2>See the three steps of how to close one side again</h2>
+    <ol>
+      <li>Tap the three dots at the top right. They open <b>More</b>.</li>
+      <li>Tap <b>How to close one side</b>.</li>
+    </ol>
+    <h2>Pick one of the eight sessions</h2>
+    <ol>
+      <li>Open <b>Sessions</b> in the bar.</li>
+      <li>Tap a session, such as <b>Moon Breath</b>.</li>
+      <li>Pick a length: 2, 5, 10 or 15 min. Tap <b>Start</b>.</li>
+    </ol>
+    <h2>Put a session on a Home tile</h2>
+    <ol>
+      <li>Open <b>Sessions</b>. Tap a session.</li>
+      <li>Tap the key that starts with <b>Use on the</b>, for example <b>Use on the Calm tile</b>.</li>
+      <li>The session now shows <b>On the home tile</b>. The widget starts it too.</li>
+    </ol>
+    <h2>Pause, go back a breath or finish</h2>
+    <ol>
+      <li>In a session, tap the big round key in the middle to pause or play.</li>
+      <li>Tap <b>Back a breath</b> on the left to go back one breath.</li>
+      <li>Tap <b>Finish now</b> on the right to end the session.</li>
+    </ol>
+    <h2>Use a simple bubble</h2>
+    <ol>
+      <li>In a session, tap the <b>Bubble</b> chip. A bubble grows and shrinks with your breath.</li>
+      <li>To use the bubble always, open <b>Settings</b>, then <b>Look</b>. Turn on <b>Just a bubble to follow, no planet</b>.</li>
+    </ol>
+    <h2>Turn the voice, the music or the tones on or off</h2>
+    <ol>
+      <li>Open <b>Settings</b>. Under <b>Sessions</b>, tap <b>Sound, voice and touch</b>.</li>
+      <li>Use the switches <b>Calm music under the session</b>, <b>Soft tones as the breath turns</b> and <b>Voice guide and coaching</b>.</li>
+      <li>In a session, the chips <b>Music</b> and <b>Voice</b> do the same.</li>
+    </ol>
+    <h2>Pick her voice or his voice</h2>
+    <ol>
+      <li>Open <b>Settings</b>, then <b>Sound, voice and touch</b>.</li>
+      <li>Tap <b>Whose voice</b>.</li>
+      <li>Pick <b>Her, warm and a little playful</b> or <b>Him, deep and steady</b>.</li>
+    </ol>
+    <h2>Pick a sound for when the music is off</h2>
+    <ol>
+      <li>Open <b>Settings</b>, then <b>Sound, voice and touch</b>.</li>
+      <li>Tap <b>With the music off</b>.</li>
+      <li>Pick <b>Tanpura drone</b>, <b>Ocean waves</b>, <b>Night crickets</b> or <b>Silence</b>.</li>
+    </ol>
+    <h2>Slow the breath down</h2>
+    <ol>
+      <li>Open <b>Settings</b>. Under <b>Sessions</b>, tap <b>Breath pace</b>.</li>
+      <li>Pick <b>A little quicker</b>, <b>As written</b>, <b>Slower</b> or <b>Slowest</b>.</li>
+    </ol>
+    <h2>Set a daily reminder</h2>
+    <ol>
+      <li>Open <b>Settings</b>. Under <b>Reminders</b>, tap <b>Daily reminder</b>.</li>
+      <li>Turn on <b>Remind me each day</b>. Android may ask to allow notifications.</li>
+      <li>Tap the time key, the one that starts with <b>At</b>, to change the time.</li>
+    </ol>
+    <h2>Set the Workday check ins</h2>
+    <ol>
+      <li>Open <b>Settings</b>. Under <b>Reminders</b>, tap <b>Workday</b>.</li>
+      <li>Turn on <b>Calm check ins in work hours</b>. Turn on <b>Deep focus call each work day</b> if you want it.</li>
+      <li>Tap the work hours key to set your day. Tick your work days, <b>Mon</b> to <b>Sun</b>.</li>
+    </ol>
+    <h2>Add the widget</h2>
+    <ol>
+      <li>Open <b>Settings</b>. Under <b>Home screen</b>, tap <b>Widget</b>. Tap <b>Add the widget</b>.</li>
+      <li>Or tap the three dots at the top right, then <b>Add the widget</b>.</li>
+      <li>If your launcher does not add it, touch and hold your home screen. Pick <b>Widgets</b>, then <b>Breath Switch</b>.</li>
+    </ol>
+    <h2>Make the app darker</h2>
+    <ol>
+      <li>Open <b>Settings</b>. Under <b>Look</b>, tap <b>Look</b>.</li>
+      <li>Tap <b>Dark</b> or <b>Black</b>. Tap <b>Follow the phone</b> to follow your phone.</li>
+    </ol>
+    <h2>Change the language</h2>
+    <ol>
+      <li>Open <b>Settings</b>. Under <b>Look</b>, tap <b>Language</b>.</li>
+      <li>Tap a language. Or tap <b>Follow the phone</b>.</li>
+    </ol>
+    <h2>Read the research</h2>
+    <ol>
+      <li>Open <b>Science</b> in the bar.</li>
+      <li>Use <b>Next</b> and <b>Previous</b>, or swipe, to go through the seven pages.</li>
+      <li>For one session, open it under <b>Sessions</b>. Its page has <b>What studies found</b> and <b>References</b>.</li>
+    </ol>
+    <h2>Report a bug or ask for a feature</h2>
+    <ol>
+      <li>Open <b>Settings</b>. Under <b>Help</b>, tap <b>Help and feedback</b>.</li>
+      <li>Tap <b>Report a bug or ask for a feature</b>. The page opens in your browser.</li>
+    </ol>
+    <h2>Use it on an Android TV</h2>
+    <ol>
+      <li>Pick a session with the remote. Press OK to start.</li>
+      <li>Press OK to pause. Press Back to end the session.</li>
+      <li>For a link, such as <b>User guide</b>, scan the QR code with your phone.</li>
+    </ol>
+    </div>
+""")
+
+page("runbook.html", "Runbook", "Breath Switch problems and fixes: no sound, a reminder that does not come, a widget that is missing, language, dark mode and Android TV. Symptom, why and the taps.", f"""
+    <div class="doc">
+    <p class="lbl">Runbook</p>
+    <h1>Runbook</h1>
+    <p class="lede">Something does not work? Find the symptom. Read why it happens. Follow the taps. This page is for Breath Switch 1.26.</p>
+
+    <h2 id="nosound">I hear no sound</h2>
+    <p><b>Why:</b> Calm music, soft tones and the voice guide each have their own switch. Or the phone volume is low.</p>
+    <p><b>Fix:</b></p>
+    <ol>
+      <li>Open <b>Settings</b>. Under <b>Sessions</b>, tap <b>Sound, voice and touch</b>.</li>
+      <li>Turn on <b>Calm music under the session</b>, <b>Soft tones as the breath turns</b> or <b>Voice guide and coaching</b>.</li>
+      <li>If the music is off, check <b>With the music off</b>. <b>Silence</b> plays nothing.</li>
+      <li>Raise the volume of the phone.</li>
+    </ol>
+
+    <h2 id="novoice">The voice does not speak</h2>
+    <p><b>Why:</b> The voice guide stays quiet while TalkBack runs, so two voices never talk over each other. Or the voice switch is off.</p>
+    <p><b>Fix:</b></p>
+    <ol>
+      <li>In a session, check that the <b>Voice</b> chip is on.</li>
+      <li>Or open <b>Settings</b>, then <b>Sound, voice and touch</b>. Turn on <b>Voice guide and coaching</b>.</li>
+      <li>If TalkBack is on, TalkBack reads each part of the breath instead.</li>
+    </ol>
+
+    <h2 id="remind">My reminder does not come</h2>
+    <p><b>Why:</b> A reminder is off until you turn it on. Android may have notifications off for Breath Switch. Then the switch stays off and Settings says <b>Notifications are off for Breath Switch</b>. There is no reminder on days when you already breathed with Breath Switch. A reminder can come a few minutes after its time.</p>
+    <p><b>Fix:</b></p>
+    <ol>
+      <li>Open <b>Settings</b>. Under <b>Reminders</b>, tap <b>Daily reminder</b>. Turn on <b>Remind me each day</b>.</li>
+      <li>If Android notifications for Breath Switch are off, turn them on in the settings of your phone. Then turn the switch on again.</li>
+      <li>For the Workday check ins, open <b>Workday</b>. Check the work hours and the work days.</li>
+    </ol>
+    <p>Breath Switch sets the reminder again after a restart or an update.</p>
+
+    <h2 id="side">I do not know which side to close</h2>
+    <p><b>Why:</b> The picture is like a mirror. Its left is your left.</p>
+    <p><b>Fix:</b></p>
+    <ol>
+      <li>Read the words on the screen. They say it, for example <b>Close the right. Breathe in through the left.</b></li>
+      <li>Teal is always left. Amber is always right.</li>
+      <li>To see the steps again, tap the three dots at the top right. Tap <b>How to close one side</b>.</li>
+    </ol>
+
+    <h2 id="fast">It feels too fast, or I feel dizzy</h2>
+    <p><b>Why:</b> Each session is written at a slow, easy pace. It can still feel quick.</p>
+    <p><b>Fix:</b></p>
+    <ol>
+      <li>Stop and breathe normally. Do not force the breath. If your nose is blocked, breathe through both sides.</li>
+      <li>Open <b>Settings</b>. Under <b>Sessions</b>, tap <b>Breath pace</b>. Pick <b>Slower</b> or <b>Slowest</b>.</li>
+    </ol>
+
+    <h2 id="widget">The widget does not add</h2>
+    <p><b>Why:</b> Some launchers do not let an app add a widget by itself.</p>
+    <p><b>Fix:</b></p>
+    <ol>
+      <li>Open <b>Settings</b>, then <b>Widget</b>. Tap <b>Add the widget</b>.</li>
+      <li>If nothing happens, touch and hold your home screen. Pick <b>Widgets</b>, then <b>Breath Switch</b>.</li>
+      <li>Make the widget wider to get Balance and Sleep. The widget starts the session of the Home tile at the Home length.</li>
+    </ol>
+
+    <h2 id="lang">The app shows the wrong language</h2>
+    <p><b>Why:</b> The app follows the phone until you pick a language. If the phone uses a language that the app does not have, the app shows another language.</p>
+    <p><b>Fix:</b></p>
+    <ol>
+      <li>Open <b>Settings</b>. Under <b>Look</b>, tap <b>Language</b>.</li>
+      <li>Tap the language that you want. Tap <b>Follow the phone</b> to follow the phone again.</li>
+    </ol>
+
+    <h2 id="dark">Icons are hard to see in dark mode</h2>
+    <p><b>Why:</b> Versions before 1.26 could lose icons and marks when the phone forced dark mode on apps.</p>
+    <p><b>Fix:</b></p>
+    <ol>
+      <li>Update Breath Switch in Google Play to 1.26 or newer.</li>
+      <li>You can also pick the look yourself: <b>Settings</b>, <b>Look</b>, then <b>Light</b>, <b>Dark</b> or <b>Black</b>.</li>
+    </ol>
+
+    <h2 id="a16">The app closed at the start on Android 16</h2>
+    <p><b>Why:</b> Versions before 1.20 crashed at the start on some Android 16 phones. The crash was rare.</p>
+    <p><b>Fix:</b> Update Breath Switch in Google Play to 1.20 or newer.</p>
+
+    <h2 id="update">The app says Update ready</h2>
+    <p><b>Why:</b> Google Play finished the download of a new version.</p>
+    <p><b>Fix:</b> Tap <b>Restart</b>. The new version opens.</p>
+
+    <h2 id="newphone">My minutes and streak are gone on a new phone</h2>
+    <p><b>Why:</b> Breath Switch keeps your minutes, your streak and your settings on the phone. It has no account. If Android backup is on, Android may copy them to your own Google account. We never see that copy.</p>
+    <p><b>Fix:</b></p>
+    <ol>
+      <li>If you use Android backup, set up the new phone from that backup with the same Google account.</li>
+      <li>Install Breath Switch from Google Play with the account that paid. You pay once. There is nothing to restore in the app.</li>
+    </ol>
+
+    <h2 id="refund">I want a refund</h2>
+    <p>Google Play took the payment, so Google Play handles the refund. Open your Google Play order history. Find Breath Switch. Ask for the refund there. If Google Play cannot help, write to <a href="mailto:{MAIL}">{MAIL}</a>.</p>
+
+    <h2 id="tv">On a TV I miss reminders, the widget or a link</h2>
+    <p><b>Why:</b> A TV has no reminders, no Workday, no vibration, no widget and no browser. This is on purpose.</p>
+    <p><b>Fix:</b></p>
+    <ol>
+      <li>Use the remote: OK pauses a session. Back ends it.</li>
+      <li>For a link, such as the user guide, scan the QR code with your phone.</li>
+      <li>Use reminders and the widget on your phone.</li>
+    </ol>
+
+    <h2 id="wrong">A session or a science page looks wrong</h2>
+    <p><b>Why:</b> A bug, or an old version. Versions before 1.21 could squeeze the charts on the Science pages and break a language name.</p>
+    <p><b>Fix:</b></p>
+    <ol>
+      <li>Update Breath Switch in Google Play.</li>
+      <li>If it still looks wrong, open <b>Settings</b>, then <b>Help and feedback</b>. Tap <b>Report a bug or ask for a feature</b>. Tell us the screen and your phone.</li>
+    </ol>
     </div>
 """)
 
