@@ -19,12 +19,12 @@ CSS = re.sub(r"/\*.*?\*/", "", CSS, flags=re.S)
 CSS = re.sub(r"\s*\n\s*", "\n", CSS).strip()
 
 
-def shot(img, alt, name, line, lazy=True):
+def shot(img, alt, name, line, lazy=True, h=1200):
     load = 'loading="lazy" decoding="async"' if lazy else 'fetchpriority="high"'
     stem = img.rsplit(".", 1)[0]
     # The jpg stays for the README on GitHub; pages pick a small webp, about half the bytes.
     src = f'srcset="img/{stem}-300.webp 300w, img/{stem}-540.webp 540w" sizes="(min-width: 840px) 260px, 45vw"'
-    return (f'<figure><img src="img/{img}" {src} alt="{alt}" width="540" height="1200" {load}>'
+    return (f'<figure><img src="img/{img}" {src} alt="{alt}" width="540" height="{h}" {load}>'
             f'<figcaption>{name}<span>{line}</span></figcaption></figure>')
 
 
@@ -93,8 +93,7 @@ TECH_ALT = "The Left Side Calm page in Dark: Slow, even breaths in and out throu
 DONE_ALT = "The done screen in Dark: Session complete, Well done., Every slow breath counts. Notice how you feel right now., 1 minute today, then the card A little ritual, Shall I remind you tomorrow? with Morning, Midday and Evening."
 SCIENCE_ALT = "The science in Light, page 1 of 7: The nasal cycle, Your nose takes turns, with crossing teal and amber waves over a day."
 ONB_ALT = "Step 2 of 3 in Light: the planet with LEFT OPEN and RIGHT CLOSED, Press one side shut with your thumb, and the note Like a mirror. The picture faces you, so its left is your left."
-SETTINGS_ALT = "Settings in Dark: Look, then Sessions with Sound, voice and touch and Breath pace, Reminders with Daily reminder and Workday, Home screen with Add the widget, and App."
-SOUND_ALT = "Sound, voice and touch in Dark: calm music, soft tones and the voice guide switched on, her or him for the voice, the touch switches, and With the music off with Tanpura drone chosen."
+SETTINGS_ALT = "Settings in Light: Look with Follow the phone, Language with English, then Sessions with How it works (A moving picture), Sound (Music), Voice (Her voice), Touch (Taps) and Breath pace (As written). Each row has a name and one short line."
 WORKDAY_ALT = "The Workday page in Dark: Calm check ins in work hours, work hours 9:00 AM to 5:00 PM, Deep focus call each work day at 1:00 PM, and the work days Mon to Sun as check boxes."
 PRIVACY_ALT = "Privacy in Dark: red ban chips No ads, No tracking, No analytics, No crash reports, No error reports, No account, No AI and No internet, then Notifications, Run at startup and Vibration with why, and Internet, location, camera, microphone, contacts and health data denied by design."
 
@@ -124,7 +123,7 @@ page("index.html", "Home", "The user guide for Breath Switch, nostril breathing 
 page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, the planet of light, Science, Settings, the widget, reminders and Android TV.", f"""
     <p class="lbl">Guide</p>
     <h1>How Breath Switch works</h1>
-    <p class="lede">This guide is for Breath Switch 1.26. The <a href="cookbook.html">cookbook</a> has short recipes. The <a href="runbook.html">runbook</a> helps when something goes wrong.</p>
+    <p class="lede">This guide is for Breath Switch 1.32. The <a href="cookbook.html">cookbook</a> has short recipes. The <a href="runbook.html">runbook</a> helps when something goes wrong.</p>
 
     <div class="with-shot">
       <div class="doc">
@@ -219,6 +218,7 @@ page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, 
       <div class="doc">
         <h2>Settings</h2>
         <p>Settings is the last item in the bar. It has cards of rows. Each row shows what you set now. A row opens its own small page. Choices open in a drawer, so pages are short. Back takes you to the hub. Privacy, Help and feedback and About are at the end.</p>
+        <p><strong>New in 1.32:</strong> A new light look: clear blue and white, easier to read, and Done is blue everywhere. Pages in Settings ask a short question. Tap it to read the answer. Simple switches stand below. Choices open in a drawer, and you pick your look from pictures. How it works is a page with a moving picture of the breath and the pulse. Help has Self check and Share debug bundle. Sound, Voice and Touch are three pages. Each row has a name and one short line. The sessions follow the app language at once. Workday check ins come only in your work hours, and a short work day gets its one check in. When a session makes a sound, it asks other apps to step back, and it gives the sound back at the end.</p>
         <p><strong>New in 1.26:</strong> Icons and marks stay readable in dark mode on every phone, also when the phone forces dark mode on apps.</p>
         <p><strong>New in 1.25:</strong> More apps is one row in Settings. It opens the list of our apps on its own page. Hints, next step marks and live dots pulse a few times, then rest. Ambient looks draw at 30 frames a second. The app uses less battery and stays smooth.</p>
         <p><strong>New in 1.24:</strong> Chosen options show a blue border, not a tick. Choices in Settings open in a drawer, so pages are shorter. Results show on the page, with no pop up messages. More apps lists all our apps.</p>
@@ -226,21 +226,25 @@ page("guide.html", "Guide", "How to use Breath Switch: the moods, the sessions, 
         <p><strong>New in 1.18:</strong> Text sizes are simpler and easy to read.</p>
         <p><strong>New in 1.17:</strong> Titles at the top of every page are smaller and easy to read.</p>
         <p><strong>New in 1.16:</strong> Settings is tidier. About and the widget have pages of their own. Privacy, Help and About are at the end.</p>
-        <p>The hub has these groups. <strong>Look</strong> has Look and Language. <strong>Sessions</strong> has Sound, voice and touch and Breath pace. <strong>Reminders</strong> has Daily reminder and Workday. <strong>Home screen</strong> has Widget. Then come <strong>Privacy</strong>, <strong>Help</strong> (Help and feedback and More apps) and <strong>About</strong>. A TV does not show Reminders, Home screen or More apps.</p>
+        <p>The hub has these groups. <strong>Look</strong> has Look and Language. <strong>Sessions</strong> has How it works, Sound, Voice, Touch, Breath pace and Picture to follow. <strong>Reminders</strong> has Daily reminder and Workday. <strong>Home screen</strong> has Widget. Then come <strong>Privacy</strong>, <strong>Help</strong> (Help and More apps) and <strong>About</strong>. A TV does not show Reminders, Home screen or More apps.</p>
         <dl class="rows plate">
           <div><dt>Look</dt><dd>Follow the phone (Light by day, Dark at night), Light, Dark, or Black. Black is true black for OLED. Also Just a bubble to follow, with no planet.</dd></div>
-          <div><dt>Sound, voice and touch</dt><dd>This page has calm music under the session, soft tones as the breath turns, and the voice guide. The voice is her voice (warm and a little playful) or his voice (deep and steady). A light tap shows each change. A hum rises and falls with your breath. If the music is off, you can pick a Tanpura drone, Ocean waves, Night crickets or Silence.</dd></div>
+          <div><dt>How it works</dt><dd>A moving picture shows the breath and the pulse. Tap a question to read how the app works.</dd></div>
+          <div><dt>Sound</dt><dd>Calm music and soft tones. If the music is off, you can pick a Tanpura drone, Ocean waves, Night crickets or Silence.</dd></div>
+          <div><dt>Voice</dt><dd>Voice guide switch, and whose voice: her voice (warm and a little playful) or his voice (deep and steady).</dd></div>
+          <div><dt>Touch</dt><dd>Light tap shows each change. Breath hum rises and falls with your breath. A TV does not show it.</dd></div>
+          <div><dt>Picture to follow</dt><dd>The planet, or just a bubble that grows and shrinks with the breath.</dd></div>
           <div><dt>Breath pace</dt><dd>A little quicker, As written, Slower or Slowest.</dd></div>
           <div><dt>Daily reminder and Workday</dt><dd>Each is off until you turn it on. Each has its times and days.</dd></div>
           <div><dt>Language</dt><dd>It opens its own page. Pick the language of the app from the list, or tap Follow the phone. The app has 23 language entries. If the phone uses a language that the app does not have, the page says so and shows another language. On Android 13 and newer, the same choice is in the phone's Settings, Apps, Breath Switch, Language. New in 1.15.</dd></div>
           <div><dt>Widget</dt><dd>It opens its own page. Add the widget to your home screen there.</dd></div>
           <div><dt>Privacy</dt><dd>It shows the promises as red ban chips. It shows the three permissions and why. It shows where the app keeps your practice. It links to the full privacy policy.</dd></div>
           <div><dt>More apps</dt><dd>It lists the other apps by Zanoshky. It opens on its own page, in the Help group. It is not on a TV.</dd></div>
-          <div><dt>Help and feedback</dt><dd>It links to this guide, the report page and the privacy policy.</dd></div>
+          <div><dt>Help</dt><dd>Self check looks at what the app needs, such as notifications for the reminder. It links to this guide, the report page and the privacy policy. Share debug bundle makes one text file with the app version, the phone model, which settings are on or off and the last events. It holds no names, titles or typed text. The app sends nothing by itself: the share sheet opens and the file goes where you share it.</dd></div>
           <div><dt>About</dt><dd>It opens its own page, last in the list. The page shows the version and the credits for the sounds, the music, the voice and the type. Your minutes, streak and settings stay on this phone.</dd></div>
         </dl>
       </div>
-      {shot("sound.jpg", SOUND_ALT, "Sound, voice and touch", "Music, a voice, a hum.")}
+      {shot("settings.jpg", SETTINGS_ALT, "Settings", "A name and one short line.", h=1170)}
     </div>
 
     <div class="doc">
@@ -297,7 +301,7 @@ page("faq.html", "Questions", "Answers to common questions about Breath Switch, 
     <p>The picture is a mirror. Its left is your left. <span class="left">Teal is always left</span> and <span class="right">amber is always right</span>. The words always say it, for example Close the right. Breathe in through the left.</p>
 
     <h2>I hear no sound</h2>
-    <p>Calm music, the soft tones and the voice guide each have their own switch in Settings, Sound, voice and touch. The Music and Voice chips switch them during a session. If the music is off, the sound under the session can be Silence. The voice guide stays quiet when TalkBack runs.</p>
+    <p>Calm music, the soft tones and the voice guide each have their own switch in Settings, Sound and Voice. The Music and Voice chips switch them during a session. If the music is off, the sound under the session can be Silence. The voice guide stays quiet when TalkBack runs.</p>
 
     <h2>It feels too fast</h2>
     <p>Pick Slower or Slowest in Settings, Breath pace. If you feel dizzy or short of breath, stop and breathe normally.</p>
@@ -333,11 +337,11 @@ page("faq.html", "Questions", "Answers to common questions about Breath Switch, 
     </div>
 """)
 
-page("cookbook.html", "Cookbook", "Short recipes for Breath Switch 1.26: start a session, pick a voice, set a reminder, add the widget, change the look and the language. A few taps each.", f"""
+page("cookbook.html", "Cookbook", "Short recipes for Breath Switch 1.32: start a session, pick a voice, set a reminder, add the widget, change the look and the language. A few taps each.", f"""
     <div class="doc">
     <p class="lbl">Cookbook</p>
     <h1>Cookbook</h1>
-    <p class="lede">Each recipe takes a few taps. The names of the keys are the names in the English app. This page is for Breath Switch 1.26.</p>
+    <p class="lede">Each recipe takes a few taps. The names of the keys are the names in the English app. This page is for Breath Switch 1.32.</p>
     <h2>Start a session</h2>
     <ol>
       <li>Open <b>Home</b>.</li>
@@ -375,19 +379,19 @@ page("cookbook.html", "Cookbook", "Short recipes for Breath Switch 1.26: start a
     </ol>
     <h2>Turn the voice, the music or the tones on or off</h2>
     <ol>
-      <li>Open <b>Settings</b>. Under <b>Sessions</b>, tap <b>Sound, voice and touch</b>.</li>
-      <li>Use the switches <b>Calm music under the session</b>, <b>Soft tones as the breath turns</b> and <b>Voice guide and coaching</b>.</li>
+      <li>Open <b>Settings</b>. Under <b>Sessions</b>, tap <b>Sound</b>.</li>
+      <li>Use the switches <b>Calm music</b> and <b>Soft tones</b>. For the voice, tap <b>Voice</b>, then the switch <b>Voice guide</b>.</li>
       <li>In a session, the chips <b>Music</b> and <b>Voice</b> do the same.</li>
     </ol>
     <h2>Pick her voice or his voice</h2>
     <ol>
-      <li>Open <b>Settings</b>, then <b>Sound, voice and touch</b>.</li>
+      <li>Open <b>Settings</b>, then <b>Voice</b>.</li>
       <li>Tap <b>Whose voice</b>.</li>
       <li>Pick <b>Her, warm and a little playful</b> or <b>Him, deep and steady</b>.</li>
     </ol>
     <h2>Pick a sound for when the music is off</h2>
     <ol>
-      <li>Open <b>Settings</b>, then <b>Sound, voice and touch</b>.</li>
+      <li>Open <b>Settings</b>, then <b>Sound</b>.</li>
       <li>Tap <b>With the music off</b>.</li>
       <li>Pick <b>Tanpura drone</b>, <b>Ocean waves</b>, <b>Night crickets</b> or <b>Silence</b>.</li>
     </ol>
@@ -405,7 +409,7 @@ page("cookbook.html", "Cookbook", "Short recipes for Breath Switch 1.26: start a
     <h2>Set the Workday check ins</h2>
     <ol>
       <li>Open <b>Settings</b>. Under <b>Reminders</b>, tap <b>Workday</b>.</li>
-      <li>Turn on <b>Calm check ins in work hours</b>. Turn on <b>Deep focus call each work day</b> if you want it.</li>
+      <li>Turn on <b>Calm check ins</b>. Turn on <b>Deep focus call</b> if you want it.</li>
       <li>Tap the work hours key to set your day. Tick your work days, <b>Mon</b> to <b>Sun</b>.</li>
     </ol>
     <h2>Add the widget</h2>
@@ -432,7 +436,7 @@ page("cookbook.html", "Cookbook", "Short recipes for Breath Switch 1.26: start a
     </ol>
     <h2>Report a bug or ask for a feature</h2>
     <ol>
-      <li>Open <b>Settings</b>. Under <b>Help</b>, tap <b>Help and feedback</b>.</li>
+      <li>Open <b>Settings</b>. Under <b>Help</b>, tap <b>Help</b>.</li>
       <li>Tap <b>Report a bug or ask for a feature</b>. The page opens in your browser.</li>
     </ol>
     <h2>Use it on an Android TV</h2>
@@ -448,14 +452,14 @@ page("runbook.html", "Runbook", "Breath Switch problems and fixes: no sound, a r
     <div class="doc">
     <p class="lbl">Runbook</p>
     <h1>Runbook</h1>
-    <p class="lede">Something does not work? Find the symptom. Read why it happens. Follow the taps. This page is for Breath Switch 1.26.</p>
+    <p class="lede">Something does not work? Find the symptom. Read why it happens. Follow the taps. This page is for Breath Switch 1.32.</p>
 
     <h2 id="nosound">I hear no sound</h2>
     <p><b>Why:</b> Calm music, soft tones and the voice guide each have their own switch. Or the phone volume is low.</p>
     <p><b>Fix:</b></p>
     <ol>
-      <li>Open <b>Settings</b>. Under <b>Sessions</b>, tap <b>Sound, voice and touch</b>.</li>
-      <li>Turn on <b>Calm music under the session</b>, <b>Soft tones as the breath turns</b> or <b>Voice guide and coaching</b>.</li>
+      <li>Open <b>Settings</b>. Under <b>Sessions</b>, tap <b>Sound</b>.</li>
+      <li>Turn on <b>Calm music</b> or <b>Soft tones</b>. For the voice, open <b>Voice</b> and turn on <b>Voice guide</b>.</li>
       <li>If the music is off, check <b>With the music off</b>. <b>Silence</b> plays nothing.</li>
       <li>Raise the volume of the phone.</li>
     </ol>
@@ -465,7 +469,7 @@ page("runbook.html", "Runbook", "Breath Switch problems and fixes: no sound, a r
     <p><b>Fix:</b></p>
     <ol>
       <li>In a session, check that the <b>Voice</b> chip is on.</li>
-      <li>Or open <b>Settings</b>, then <b>Sound, voice and touch</b>. Turn on <b>Voice guide and coaching</b>.</li>
+      <li>Or open <b>Settings</b>, then <b>Voice</b>. Turn on <b>Voice guide</b>.</li>
       <li>If TalkBack is on, TalkBack reads each part of the breath instead.</li>
     </ol>
 
@@ -554,7 +558,7 @@ page("runbook.html", "Runbook", "Breath Switch problems and fixes: no sound, a r
     <p><b>Fix:</b></p>
     <ol>
       <li>Update Breath Switch in Google Play.</li>
-      <li>If it still looks wrong, open <b>Settings</b>, then <b>Help and feedback</b>. Tap <b>Report a bug or ask for a feature</b>. Tell us the screen and your phone.</li>
+      <li>If it still looks wrong, open <b>Settings</b>, then <b>Help</b>. Tap <b>Report a bug or idea</b>. Tell us the screen and your phone.</li>
     </ol>
     </div>
 """)
